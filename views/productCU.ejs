@@ -1,0 +1,69 @@
+<div class="container">
+    <script>
+        function displayFileName(){
+            var fileName = $("#file").val();
+            $(".upload-name").val(fileName);
+        }
+    </script>
+
+    <h2><%= mode === 'create' ? '상품 입력' : '상품 수정' %></h2>
+	<form action="<%=formAction%>" method="post" enctype="multipart/form-data" accept-charset="UTF-8">
+        <% if(mode === 'update') { %>
+        <input type="hidden" name="prod_id" value="<%=data.prod_id%>" />
+        <input type="hidden" name="current_image" value="<%=data.image||''%>" />
+        <% } %>
+
+        <div class="mb-3">
+			<label class="form-label" for="id_main">카테고리 </label>
+            <select name="category" id="id_main" class="form-select" style="width:300px;">
+                <% categories.forEach(function(c){ %>
+                <option value="<%=c.main_id%>:<%=c.sub_id%>"
+                    <%=(mode==='update' && data.main_id===c.main_id && data.sub_id===c.sub_id) ? 'selected' : ''%>>
+                    <%=c.main_name%>:<%=c.sub_name%>
+                </option>
+                <% }); %>
+            </select>
+		</div>
+
+        <table>
+        <tr><td>
+        <div class="mb-3">
+			<label class="form-label" for="id">제품명</label>
+			<input class="form-control" type="text" name="name" value="<%=data.name||''%>" style = "width:300px;" />
+		</div>
+        </td>
+        <td width = "30px"></td>
+        <td>
+        <div class="mb-3">
+			<label class="form-label" for="id">가격</label>
+			<input class="form-control" type="text" name="price" value="<%=data.price||''%>" style="width:300px;" />
+		</div>
+        </td>
+        </tr>
+        <tr><td>
+        <div class="mb-3">
+			<label class="form-label" for="id">재고</label>
+			<input class="form-control" type="text" name="stock" value="<%=data.stock||''%>" style="width:300px;" />
+		</div></td><td width = "30px"></td><td>
+        <div class="mb-3">
+			<label class="form-label" for="id">브랜드</label>
+			<input class="form-control" type="text" name="brand" value="<%=data.brand||''%>" style="width:300px;" />
+		</div></td>
+        </tr>
+        <tr><td>
+        <div class="mb-3">
+			<label class="form-label" for="id">공급자</label>
+			<input class="form-control" type="text" name="supplier" value="<%=data.supplier||''%>" style="width:300px;" />
+		</div></td><td width = "30px"></td><td></td>
+        </tr>
+        </table>
+        <div class="mb-3">
+            <input class="upload-name form-control" value="<%=data.image||''%>" placeholder="이미지파일" style="width:300px; display:inline-block;">
+            <input type="file" id="file" name="uploadFile" onchange="displayFileName()">
+        </div>
+        <button class="btn btn-outline-primary btn-sm" type="submit"><%= mode === 'create' ? '입력' : '수정' %></button>
+        &nbsp;&nbsp;&nbsp;
+        <a href="/product/view"><button class="btn btn-outline-primary btn-sm" type="button">제품목록 돌아가기</button></a>
+    </form>
+
+</div>

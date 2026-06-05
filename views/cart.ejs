@@ -1,0 +1,44 @@
+<script>
+    function actionCheck(event)
+    {
+        var tempOfCheck = 0
+        $("input[name=check]:checked").each(function(){
+        var numOfCheck = document.getElementById('total');
+        tempOfCheck += 1;
+        numOfCheck.value = tempOfCheck;
+        });
+        if (tempOfCheck == 0){
+            var numOfCheck = document.getElementById('total');
+            numOfCheck.value = 0;
+        }
+    }
+</script>
+<table class="table table-bordered ">
+    <form action="/purchase/cartbuy_process" method="post">
+        <tr><th>구매선택</th><th>상품</th><th>상품명</th><th>단가</th><th>담은날</th><th>수량</th></tr>
+
+    <% carts.forEach(function(c){ %>
+    <tr style="text-align: center; vertical-align: middle;">
+        <td><input type="checkbox" name="check" value="<%=c.cart_id%>" onClick="actionCheck(event)"></td>
+        <td>
+            <% if(c.image) { %>
+            <a href="#" style="text-decoration: none;"><img src="/images/<%=c.image%>" style="width:100px;height:100px; "></a>
+            <% } else { %>
+            (이미지 없음)
+            <% } %>
+        </td>
+        <td><%=c.prod_name%></td>
+        <td><%=c.price%></td>
+        <td><%=c.date%></td>
+        <td><input type="number" name="qty_<%=c.cart_id%>" value="1" min="1"> </td>
+    </tr>
+    <% }); %>
+
+
+</table>
+<div class="d-grid gap-2 d-md-flex justify-content-md-end">
+    <button class="btn btn-outline-primary btn-sm" type="submit" >결재</button>
+    <input type="hidden" id="total" name="numOfCheck" value="0">
+    <button class="btn btn-outline-primary btn-sm" type="submit" onclick="if($('input[name=check]:checked').length===0){ alert('삭제할 상품을 선택해 주세요'); return false; } if(!confirm('정말로 삭제하시겠습니까?')){ return false; } this.form.action='/purchase/cartdelete_process';">삭제</button>
+</form>
+<a href='/'><button class="btn btn-outline-primary btn-sm">상품 목록 돌아가기</button></a></div>

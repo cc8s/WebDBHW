@@ -1,0 +1,16 @@
+<div class="container">
+    <h2 style="text-align:center;">tableManage.ejs</h2>
+    <table class="table table-bordered border-primary table-hover" style="text-align:center;">
+        <thead class="table-primary">
+            <tr><th>테이블 명</th><th>테이블 설명</th></tr>
+        </thead>
+        <tbody>
+        <% var i = 0; while(i < tables.length){ %>
+        <tr>
+            <td><a href="/table/view/<%=tables[i].TABLE_NAME%>" style="text-decoration:none;"><%=tables[i].TABLE_NAME%></a></td>
+            <td><%=tables[i].TABLE_COMMENT%></td>
+        </tr>
+        <% i++; } %>
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,37 @@
+<div class="container">
+
+    <h2><%= mode === 'create' ? '코드 입력' : '코드 수정' %></h2>
+	<form action="<%=formAction%>" method="post" >
+		<% if(mode === 'update') { %>
+		<input type="hidden" name="orig_main_id" value="<%=orig.main_id%>" />
+		<input type="hidden" name="orig_sub_id" value="<%=orig.sub_id%>" />
+		<input type="hidden" name="orig_start" value="<%=orig.start%>" />
+		<% } %>
+		<div class="mb-3">
+			<label class="form-label" for="id">대분류</label>
+			<input class="form-control" type="text" name="main_id" value="<%=data.main_id||''%>"  style = "width:300px;" />
+		</div>
+        <div class="mb-3">
+			<label class="form-label" for="id">대분류명</label>
+			<input class="form-control" type="text" name="main_name" value="<%=data.main_name||''%>" style = "width:300px;" />
+		</div>
+        <div class="mb-3">
+			<label class="form-label" for="id">소분류</label>
+			<input class="form-control" type="text" name="sub_id" value="<%=data.sub_id||''%>" style="width:300px;" />
+		</div>
+        <div class="mb-3">
+			<label class="form-label" for="id">소분류명</label>
+			<input class="form-control" type="text" name="sub_name" value="<%=data.sub_name||''%>" style="width:300px;" />
+		</div>
+        <div class="mb-3">
+			<label class="form-label" for="id">시작일</label>
+			<input class="form-control" type="text" name="start" value="<%=data.start||''%>" id="start" style="width:300px;" />
+		</div>
+        <div class="mb-3">
+			<label class="form-label" for="id">종료일</label>
+			<input class="form-control" type="text" name="end" value="<%=data.end||''%>" id="end" style="width:300px;" />
+		</div>
+        <button class="btn btn-outline-primary btn-sm" type="submit"><%= mode === 'create' ? '입력' : '수정' %></button>
+        <a href="/code/view"><button class="btn btn-outline-primary btn-sm" type="button">코드목록 돌아가기</button></a>
+   </form>
+</div>

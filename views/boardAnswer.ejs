@@ -1,0 +1,39 @@
+<div class="container">
+    <form action="/board/answer_process" method="post">
+        <input type="hidden" name="boardId" value="<%=data.board_id%>">
+        <input type="hidden" name="typeId" value="<%=typeId%>">
+        <input type="hidden" name="title" value="<%=data.title%>">
+
+        <div class="mb-3">
+            <label class="form-label">제목</label>
+            <input class="form-control" type="text" value="<%=data.title%>" style="width:500px;" readonly>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">작성자</label>
+            <input class="form-control" type="text" value="<%=data.name%>" style="width:300px;" readonly>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">작성일</label>
+            <input class="form-control" type="text" value="<%=data.date%>" style="width:300px;" readonly>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">내용</label>
+            <textarea class="form-control" style="width:800px; height:200px;" readonly><%=data.content%></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">답변</label>
+            <textarea class="form-control" name="content" style="width:800px; height:200px;"></textarea>
+        </div>
+
+        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+            <a href="/board/view/<%=typeId%>/<%=pNum%>">
+                <button type="button" class="btn btn-info me-md-2">목록</button>
+            </a>
+            <button type="submit" class="btn btn-info">작성</button>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,39 @@
+<h2><%=btname[0].title%></h2>
+
+<table class="table table-bordered border-primary table-hover">
+    <thead class="table-primary">
+        <tr><th>작성자</th><th>제목</th><th>날짜</th></tr>
+    </thead>
+    <tbody>
+    <% if(boards.length === 0) { %>
+    <tr><td colspan="3">글쓰기 버튼으로 글을 작성하세요.</td></tr>
+    <% } else { var i = 0; while(i < boards.length){ %>
+    <tr>
+        <td><%=boards[i].name%></td>
+        <td><a href="/board/detail/<%=boards[i].board_id%>/<%=btname[0].type_id%>/<%=btname[0].re_YN%>" style="text-decoration:none;"><%=boards[i].title%></a></td>
+        <td><%=boards[i].date%></td>
+    </tr>
+    <% i++; } } %>
+    </tbody>
+</table>
+
+<!-- 페이징 -->
+<% if(totalPages > 1){ %>
+<nav class="d-flex justify-content-center mt-3">
+    <ul class="pagination pagination-sm mb-0">
+        <% for(var p = 1; p <= totalPages; p++){ %>
+        <li class="page-item <%=(p == pNum)?'active':''%>">
+            <a class="page-link" href="/board/view/<%=btname[0].type_id%>/<%=p%>"><%=p%></a>
+        </li>
+        <% } %>
+    </ul>
+</nav>
+<% } %>
+
+<div class="d-grid gap-2 d-md-flex justify-content-md-end" style="margin-top:10px;">
+    <% if(cls === 'MNG' || (cls === 'CST' && btname[0].write_YN === 'Y')){ %>
+    <a href="/board/create/<%=sntzedTypeId%>/<%=pNum%>">
+        <button type="button" class="btn btn-info me-md-2">글쓰기</button>
+    </a>
+    <% } %>
+</div>

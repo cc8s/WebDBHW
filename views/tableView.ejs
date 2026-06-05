@@ -1,0 +1,29 @@
+<div class="container">
+    <h2><%=tableName%> 자료 목록</h2>
+    <table class="table table-bordered border-primary table-hover" style="text-align:center;">
+        <thead class="table-primary">
+            <tr>
+            <% var ci = 0; while(ci < columns.length){ %>
+                <% if(columns[ci].COLUMN_COMMENT !== 'PRIMARY KEY'){ %>
+                <th><%=columns[ci].COLUMN_COMMENT || columns[ci].COLUMN_NAME%></th>
+                <% } %>
+            <% ci++; } %>
+            <th></th><th></th><th></th>
+            </tr>
+        </thead>
+        <tbody>
+        <% var i = 0; while(i < rows.length){ %>
+        <tr>
+            <% var ci = 0; while(ci < columns.length){ %>
+                <% if(columns[ci].COLUMN_COMMENT !== 'PRIMARY KEY'){ %>
+                <td><%=rows[i][columns[ci].COLUMN_NAME]%></td>
+                <% } %>
+            <% ci++; } %>
+            <td>생성</td>
+            <td>수정</td>
+            <td>삭제</td>
+        </tr>
+        <% i++; } %>
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,37 @@
+<% if(products.length === 0) { %>
+<p>상품이 없으니 상품 추가 버튼으로 상품을 추가해 주십시오</p>
+<% } else { %>
+<table class="table table-bordered " style="text-align: center;">
+    <thead class="table-primary ">
+        <th>상품</th><th>상품명</th><th>가격</th><th>재고</th><th>브랜드</th>
+        <% if(showAdmin) { %><th colspan="2"></th><% } %>
+    </thead>
+    <% products.forEach(function(p){ %>
+    <tr style="text-align: center; vertical-align: middle;">
+        <td>
+            <% if(p.image) { %>
+            <% if(showAdmin) { %>
+            <a href="#" style="text-decoration: none;"><img src="/images/<%=p.image%>" style="width:100px;height:100px;"></a>
+            <% } else { %>
+            <a href="/detail/<%=p.prod_id%>" style="text-decoration: none;"><img src="/images/<%=p.image%>" style="width:100px;height:100px;"></a>
+            <% } %>
+            <% } else { %>
+            (이미지 없음)
+            <% } %>
+        </td>
+        <td><%=p.name%></td>
+        <td><%=p.price%></td>
+        <td><%=p.stock%></td>
+        <td><%=p.brand%></td>
+        <% if(showAdmin) { %>
+        <td><a href="/product/update/<%=p.prod_id%>">수정</a></td>
+        <td><a href="/product/delete/<%=p.prod_id%>" onclick="if(confirm('정말로 삭제하시겠습니까?')==false) return false">삭제</a></td>
+        <% } %>
+    </tr>
+    <% }); %>
+</table>
+<% } %>
+
+<% if(showAdmin) { %>
+<a href="/product/create"><button class="btn btn-outline-secondary btn-sm" type="button">상품 추가</button></a>
+<% } %>

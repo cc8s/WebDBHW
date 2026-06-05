@@ -1,0 +1,26 @@
+<table class="table table-bordered " >
+    <tr style="text-align: center; vertical-align: middle;"><th>상품</th><th>상품명</th><th>단가</th><th>구매량</th><th>총금액</th><th>구매일</th><th>취소여부</th></tr>
+
+    <% purchases.forEach(function(pu){ %>
+    <tr style="text-align: center;vertical-align: middle;">
+        <td>
+            <% if(pu.image) { %>
+            <a href="#" style="text-decoration: none;"><img src="/images/<%=pu.image%>" style="width:100px;height:100px; "></a>
+            <% } else { %>
+            (이미지 없음)
+            <% } %>
+        </td>
+        <td><%=pu.prod_name%></td>
+        <td><%=pu.price%></td>
+        <td><%=pu.qty%></td>
+        <td><%=pu.total%></td>
+        <td><%=pu.date%></td>
+        <% if(pu.cancel == 'N'){ %>
+        <td><a href="/purchase/cancel/<%=pu.purchase_id%>" style="text-decoration: none;" onclick="if(confirm('정말로 취소하시겠습니까?')==false) return false">구매취소</a></td>
+        <% } else { %>
+        <td>취소된 상품</td>
+        <% } %>
+    </tr>
+    <% }); %>
+
+</table>

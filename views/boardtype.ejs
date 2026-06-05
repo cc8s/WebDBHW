@@ -1,0 +1,21 @@
+<% if(btypes.length === 0) { %>
+<p>자료가 없으니 게시판 종류 추가 버튼으로 게시판을 추가해 주십시오.</p>
+<% } else { %>
+<table class="table table-bordered border-primary table-hover" style="text-align: center;">
+    <thead class="table-primary">
+        <th>제목</th><th>페이지당 글 수</th><th>설명</th><th>일반 사용자 쓰기</th><th>댓글</th><th colspan="2"></th>
+    </thead>
+    <% var i = 0; while(i < btypes.length){ %>
+    <tr>
+        <td><%=btypes[i].title%></td>
+        <td><%=btypes[i].numPerPage%></td>
+        <td><%=btypes[i].description%></td>
+        <td><%=btypes[i].write_YN%></td>
+        <td><%=btypes[i].re_YN%></td>
+        <td><a href="/board/typeupdate/<%=btypes[i].type_id%>" style="text-decoration:none;">수정</a></td>
+        <td><a href="/board/typedelete/<%=btypes[i].type_id%>" style="text-decoration:none;" onclick="if(confirm('정말로 삭제하시겠습니까?')==false) return false">삭제</a></td>
+    </tr>
+    <% i++; } %>
+</table>
+<% } %>
+<a href="/board/typecreate"><button class="btn btn-outline-secondary btn-sm" type="button">게시판 종류 추가</button></a>

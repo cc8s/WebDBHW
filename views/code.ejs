@@ -1,0 +1,21 @@
+<% if(codes.length === 0) { %>
+<p>자료가 없으니 코드 추가 버튼으로 코드를 추가해 주십시오</p>
+<% } else { %>
+<table class="table table-bordered border-primary table-hover" style="text-align: center;">
+    <thead class="table-primary "><th>대분류</th><th>대분류명</th><th>소분류</th><th>소분류명</th><th>시작일</th><th>종료일</th><th colspan="2"></th>
+    </thead>
+    <% codes.forEach(function(c){ %>
+    <tr>
+        <td><%=c.main_id%></td>
+        <td><%=c.main_name%></td>
+        <td><%=c.sub_id%></td>
+        <td><%=c.sub_name%></td>
+        <td><%=c.start%></td>
+        <td><%=c.end%></td>
+        <td><a href="/code/update/<%=c.main_id%>/<%=c.sub_id%>/<%=c.start%>/<%=c.end%>" style="text-decoration: none;">수정</a></td>
+        <td><a href="/code/delete/<%=c.main_id%>/<%=c.sub_id%>/<%=c.start%>/<%=c.end%>" style="text-decoration: none;" onclick="if(confirm('정말로 삭제하시겠습니까?')==false) return false">삭제</a></td>
+    </tr>
+    <% }); %>
+</table>
+<% } %>
+<a href="/code/create"><button class="btn btn-outline-secondary btn-sm" type="button">코드 추가</button></a>

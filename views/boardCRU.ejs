@@ -1,0 +1,95 @@
+<div class="container">
+    <h2>
+        <% if(mode === 'create'){ %>글쓰기
+        <% } else if(mode === 'detail'){ %>글 상세보기
+        <% } else { %>글 수정
+        <% } %>
+    </h2>
+    <form action="<%=mode !== 'detail' ? formAction : '#'%>" method="post">
+        <input type="hidden" name="typeId" value="<%=typeId%>">
+        <input type="hidden" name="pNum" value="<%=pNum%>">
+        <% if(mode === 'update' || mode === 'detail'){ %>
+        <input type="hidden" name="boardId" value="<%=data.board_id%>">
+        <% } %>
+
+        <div class="mb-3">
+            <label class="form-label">제목</label>
+            <% if(mode === 'detail'){ %>
+            <input class="form-control" type="text" value="<%=data.title%>" style="width:500px;" readonly>
+            <% } else { %>
+            <input class="form-control" type="text" name="title" value="<%=mode==='update'?data.title:''%>" style="width:500px;">
+            <% } %>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">작성자</label>
+            <input class="form-control" type="text" value="<%=mode!=='create'?data.name:who%>" style="width:300px;" readonly>
+        </div>
+
+        <% if(mode !== 'create'){ %>
+        <div class="mb-3">
+            <label class="form-label">작성일</label>
+            <input class="form-control" type="text" value="<%=data.date%>" style="width:300px;" readonly>
+        </div>
+        <% } %>
+
+        <div class="mb-3">
+            <label class="form-label">내용</label>
+            <% if(mode === 'detail'){ %>
+            <textarea class="form-control" style="width:800px; height:200px;" readonly><%=data.content%></textarea>
+            <% } else { %>
+            <textarea class="form-control" name="content" style="width:800px; height:200px;"><%= mode==='update'?data.content:'' %></textarea>
+            <% } %>
+        </div>
+
+        <% if((mode === 'create' || mode === 'update') && cls === 'CST'){ %>
+        <div class="mb-3">
+            <label class="form-label">갱신삭제시 비밀번호</label>
+            <input class="form-control" type="password" name="password" style="width:300px;">
+        </div>
+        <% } %>
+
+        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+            <% if(mode === 'detail' && cls === 'MNG' && re_YN === 'Y' && data.p_id === 0 && !hasReply){ %>
+            <a href="/board/answer/<%=data.board_id%>/<%=typeId%>">
+                <button type="button" class="btn btn-info me-md-2">답변</button>
+            </a>
+            <% } %>
+
+            <a href="/board/view/<%=typeId%>/<%=pNum%>">
+                <button type="button" class="btn btn-info me-md-2">목록</button>
+            </a>
+
+            <% if(cls === 'MNG'){ %>
+                <% if(mode === 'detail'){ %>
+                <a href="/board/update/<%=data.board_id%>/<%=typeId%>/<%=pNum%>">
+                    <button type="button" class="btn btn-warning me-md-2">수정</button>
+                </a>
+                <a href="/board/delete/<%=data.board_id%>/<%=typeId%>/<%=pNum%>" onclick="if(confirm('정말로 삭제하시겠습니까?')==false) return false">
+                    <button type="button" class="btn btn-danger me-md-2">삭제</button>
+                </a>
+                <% } else if(mode === 'update'){ %>
+                <button type="submit" class="btn btn-warning me-md-2">수정완료</button>
+                <% } else { %>
+                <button type="submit" class="btn btn-outline-primary btn-sm">생성</button>
+                <% } %>
+
+            <% } else if(cls === 'CST' && login){ %>
+                <% if(mode === 'detail' && data.loginid === myLoginid){ %>
+                <a href="/board/update/<%=data.board_id%>/<%=typeId%>/<%=pNum%>">
+                    <button type="button" class="btn btn-warning me-md-2">수정</button>
+                </a>
+                <a href="/board/delete/<%=data.board_id%>/<%=typeId%>/<%=pNum%>" onclick="if(confirm('정말로 삭제하시겠습니까?')==false) return false">
+                    <button type="button" class="btn btn-danger me-md-2">삭제</button>
+                </a>
+                <% } else if(mode === 'update'){ %>
+                <button type="submit" class="btn btn-warning me-md-2">수정완료</button>
+                <% } else if(mode === 'create'){ %>
+                <button type="submit" class="btn btn-outline-primary btn-sm">생성</button>
+                <% } %>
+            <% } else if(mode === 'create'){ %>
+            <button type="submit" class="btn btn-outline-primary btn-sm">생성</button>
+            <% } %>
+        </div>
+    </form>
+</div>
